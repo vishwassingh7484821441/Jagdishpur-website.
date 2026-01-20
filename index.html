@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JAGDISHPUR | Official Group Website</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Segoe UI",sans-serif;background:#fff;color:#000;scroll-behavior:smooth;transition:background 0.3s,color 0.3s;}
+body.dark{background:#000;color:#fff;}
+header{position:fixed;top:0;width:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:12px 40px;z-index:1000;}
+header img{height:50px;}
+nav{display:flex;align-items:center;gap:15px;}
+nav a{color:#f4b6c2;text-decoration:none;font-weight:600;position:relative;padding:5px 0;}
+nav a::after{content:"";position:absolute;width:0;height:3px;background:gold;bottom:-4px;left:0;transition:0.3s;}
+nav a:hover::after, nav a.active::after{width:100%;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger div{width:25px;height:3px;background:gold;transition:0.3s;}
+nav.mobile-active{flex-direction:column;background:rgba(0,0,0,0.9);position:absolute;top:60px;right:40px;padding:15px;border-radius:8px;}
+section{min-height:100vh;padding:120px 5% 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+h1{font-size:3.2rem;color:gold;margin-bottom:15px;}
+h2{font-size:2.4rem;color:#ffd37a;margin-bottom:15px;}
+p{max-width:900px;font-size:1.05rem;line-height:1.8;opacity:0.95;}
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;width:100%;max-width:1200px;}
+.card{background:linear-gradient(145deg,#1b0d00,#0b0500);border:1px solid rgba(255,215,100,0.25);border-radius:18px;padding:25px;transition:0.4s;color:#ffd37a;}
+.card:hover{transform:translateY(-10px);box-shadow:0 0 30px rgba(255,200,100,0.3);}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;width:100%;max-width:1200px;margin-top:20px;}
+.gallery img{width:100%;border-radius:12px;transition:0.3s;}
+.gallery img:hover{transform:scale(1.05);}
+#adminPanel,#galleryUploadPanel,#adminDashboard,#eventPanel{display:none;margin-top:20px;}
+#adminPanel textarea,#galleryUploadPanel input,#eventPanel textarea{width:100%;max-width:600px;height:80px;margin-bottom:10px;color:#000;background:#fff;border:1px solid #ccc;border-radius:4px;}
+body.dark #adminPanel textarea,body.dark #galleryUploadPanel input,body.dark #eventPanel textarea{color:#fff;background:#222;border:1px solid #555;}
+#commentsSection{width:100%;max-width:700px;margin-top:40px;text-align:left;}
+#commentsList p,#noticeList p,#eventsList p{background:rgba(255,215,100,0.1);padding:10px;border-radius:8px;margin-bottom:8px;color:inherit;}
+.deleteBtn,.editBtn{background:red;color:white;border:none;padding:2px 6px;margin-left:10px;border-radius:4px;cursor:pointer;}
+.editBtn{background:orange;}
+footer{background:#000;text-align:center;padding:20px;color:#bfa76a;font-size:0.9rem;}
+@media(max-width:768px){h1{font-size:2.4rem;}h2{font-size:1.9rem;}header{padding:10px 20px;}.hamburger{display:flex;}nav{display:none;position:relative;}nav.mobile-active{display:flex;}}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.png" alt="JAGDISHPUR Logo">
+<div class="hamburger" onclick="toggleMobileMenu()"><div></div><div></div><div></div></div>
+<nav id="navbar">
+<a href="#home">Home</a><a href="#about">About</a><a href="#members">Members</a>
+<a href="#gallery">Gallery</a><a href="#notice">Notice</a>
+<a href="#events">Events</a><a href="#contact">Contact</a>
+<button onclick="toggleTheme()" style="margin-left:20px;padding:6px 10px;border-radius:8px;border:1px solid currentColor;background:none;">Theme</button>
+<button onclick="showLogin()" style="margin-left:10px;padding:6px 10px;border-radius:8px;border:1px solid currentColor;background:none;">Admin Login</button>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<img src="logo.png" alt="Logo" style="width:280px;filter:drop-shadow(0 0 25px gold);">
+<h1>जगदीशपुर</h1>
+<p>एक गांव – एक पहचान। परंपरा, संस्कार और विकास की ओर अग्रसर हमारा जगदीशपुर।</p>
+</section>
+
+<section id="about">
+<h2>हमारा गांव – जगदीशपुर</h2>
+<p>जगदीशपुर केवल एक गांव नहीं, बल्कि आपसी भाईचारे, संस्कार और सहयोग की मिसाल है। यह वेबसाइट हमारे गांव के लोगों को जोड़ने, जानकारी साझा करने और आने वाली पीढ़ी के लिए एक डिजिटल पहचान बनाने का प्रयास है।</p>
+</section>
+
+<section id="members">
+<h2>गांव प्रबंधन टीम</h2>
+<div class="members">
+<div class="card"><strong>विश्वास सिंह परमार</strong><br>भूमिका: एडमिन<br>📞 7484821441</div>
+<div class="card"><strong>नितेश सिंह चौहान</strong><br>भूमिका: सदस्य<br>📞 90607 57424</div>
+<div class="card"><strong>विवेक सिंह परमार</strong><br>भूमिका: सदस्य<br>📞 99058 68454</div>
+</div>
+<p style="margin-top:25px;">इस वेबसाइट में बदलाव करने का अधिकार केवल प्रबंधन टीम के पास सुरक्षित है।</p>
+</section>
+
+<section id="notice">
+<h2>📢 सूचना / घोषणा</h2>
+<div id="noticeList"></div>
+<div id="adminPanel">
+<textarea id="noticeInput" placeholder="नई सूचना लिखें"></textarea><br>
+<button onclick="addNotice()">Add Notice</button>
+</div>
+</section>
+
+<section id="gallery">
+<h2>📷 गांव फोटो गैलरी</h2>
+<div class="gallery" id="galleryContainer"></div>
+<div id="galleryUploadPanel">
+<input type="file" id="galleryFileInput" accept="image/*" /><br>
+<button onclick="addGalleryImage()">Upload Image</button>
+</div>
+</section>
+
+<section id="events">
+<h2>🎉 कार्यक्रम एवं आयोजन</h2>
+<div id="eventsList"></div>
+<div id="eventPanel">
+<textarea id="eventInput" placeholder="Event details लिखें"></textarea><br>
+<button onclick="addEvent()">Add / Update Event</button>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>JAGDISHPUR group se judne ya sujhav dene ke liye admin se sampark karein.</p>
+<p><strong>Admin:</strong> Vishwas Singh Parmar</p>
+<p><strong>Phone:</strong> 7484821441</p>
+</section>
+
+<section id="comments">
+<h2>💬 राय / Comments</h2>
+<div id="commentsSection">
+<div id="commentsList"></div>
+<textarea id="commentInput" placeholder="अपनी राय लिखें"></textarea><br>
+<button onclick="addComment()">Add Comment</button>
+</div>
+</section>
+
+<footer>
+© 2026 JAGDISHPUR | Designed with pride
+</footer>
+
+<script>
+function toggleTheme(){ document.body.classList.toggle('dark'); }
+function toggleMobileMenu(){ document.getElementById('navbar').classList.toggle('mobile-active'); }
+function showLogin(){ let pwd = prompt('Enter Admin Password:'); if(pwd==='admin7484'){ document.getElementById('adminPanel').style.display='block'; document.getElementById('galleryUploadPanel').style.display='block'; document.getElementById('eventPanel').style.display='block'; } else alert('Wrong Password'); }
+
+// Scroll Spy & underline animation
+const sections=document.querySelectorAll('section');
+const navLinks=document.querySelectorAll('nav a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(sec=>{
+    const top=sec.offsetTop-100;
+    if(scrollY>=top) current=sec.getAttribute('id');
+  });
+  navLinks.forEach(link=>{ link.classList.remove('active'); if(link.getAttribute('href').includes(current)) link.classList.add('active'); });
+});
+
+// Notices
+let notices=JSON.parse(localStorage.getItem('notices')||'[]');
+function displayNotices(){const nl=document.getElementById('noticeList');nl.innerHTML='';notices.forEach(n=>{const p=document.createElement('p');p.textContent=n;nl.prepend(p);});}
+displayNotices();
+function addNotice(){const val=document.getElementById('noticeInput').value.trim();if(val===''){alert('Enter notice');return;}notices.unshift(val);localStorage.setItem('notices',JSON.stringify(notices));document.getElementById('noticeInput').value='';displayNotices();}
+
+// Gallery
+const galleryContainer=document.getElementById('galleryContainer');
+let galleryImages=JSON.parse(localStorage.getItem('galleryImages')||'[]');
+galleryImages.forEach(src=>{const img=document.createElement('img');img.src=src;galleryContainer.appendChild(img);});
+function addGalleryImage(){const file=document.getElementById('galleryFileInput').files[0];if(file){const reader=new FileReader();reader.onload=function(e){const img=document.createElement('img');img.src=e.target.result;galleryContainer.prepend(img);galleryImages.unshift(e.target.result);localStorage.setItem('galleryImages',JSON.stringify(galleryImages));};reader.readAsDataURL(file);}else alert('Select image');}
+
+// Events
+let events=JSON.parse(localStorage.getItem('events')||'[]');
+const eventsList=document.getElementById('eventsList');
+function displayEvents(){eventsList.innerHTML='';events.forEach((e,i)=>{const p=document.createElement('p');p.textContent=e;const editBtn=document.createElement('button');editBtn.textContent='Edit';editBtn.className='editBtn';editBtn.onclick=()=>{document.getElementById('eventInput').value=e;events.splice(i,1);localStorage.setItem('events',JSON.stringify(events));displayEvents();};p.appendChild(editBtn);eventsList.prepend(p);});}
+displayEvents();
+function addEvent(){const val=document.getElementById('eventInput').value.trim();if(val===''){alert('Write event');return;}events.unshift(val);localStorage.setItem('events',JSON.stringify(events));document.getElementById('eventInput').value='';displayEvents();}
+
+// Comments
+let comments=JSON.parse(localStorage.getItem('comments')||'[]');
+function displayComments(){const cl=document.getElementById('commentsList');cl.innerHTML='';comments.forEach(c=>{const p=document.createElement('p');p.textContent=c;cl.prepend(p);});}
+displayComments();
+function addComment(){const val=document.getElementById('commentInput').value.trim();if(val===''){alert('Write comment');return;}comments.unshift(val);localStorage.setItem('comments',JSON.stringify(comments));document.getElementById('commentInput').value='';displayComments();}
+</script>
+</body>
+</html>
